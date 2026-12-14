@@ -2,5 +2,5 @@
 // Tuyệt đối không dán khoá service_role vào file này.
 window.QCC_CONFIG = {
   url: 'https://upadrtwbkwgmjptskiqe.supabase.co',
-  anonKey: 'DAN_KHOA_ANON_VAO_DAY'
+  anonKey: 'sb_publishable_Zhbs8QJJYZarho_IJt6lqw_QYH7MPaA'
 };
