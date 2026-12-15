@@ -4195,7 +4195,7 @@ function renderAccount() {
   l.replaceChildren(...BOOKS.map(b => { const s = bookState(b); return h('li', null, h('strong', null, bookLabel(b)), h('span', { class: 'st st-' + (s.open ? 'ok' : 'no') }, s.open ? null : frag(ICON_LOCK), badgeText(s))); }));
 }
 function refreshAccess() {
-  renderAcct(); renderAccount(); document.dispatchEvent(new Event('qcc:acc')); renderQuick(); renderSteps(); renderBooks();
+  renderAcct(); renderAccount(); document.dispatchEvent(new Event('qcc:acc')); if (typeof ADM !== 'undefined' && ADM.started && typeof renderLib === 'function') renderLib(); renderQuick(); renderSteps(); renderBooks();
   if (typeof renderAdminGuard === 'function') renderAdminGuard();
 }
 
@@ -4325,7 +4325,7 @@ function renderLib() {
   const box = $('[data-p="lib"] [data-libs]');
   softRender(box, () => BOOKS.map(b => {
     const L = ACC.lib[b.id] || {};
-    const url = h('input', { type: 'url', placeholder: 'https://claude.ai/artifact/…', 'aria-label': 'Liên kết ' + bookLabel(b) }); url.value = L.url || '';
+    const url = h('input', { type: 'url', placeholder: 'storage:1.html hoặc https://…', 'aria-label': 'Liên kết ' + bookLabel(b) }); url.value = L.url || '';
     const free = h('input', { type: 'checkbox' }); free.checked = !!L.free;
     const price = h('input', { type: 'number', min: '0', step: '1000', placeholder: 'Ví dụ: 249000', 'aria-label': 'Số tiền ' + bookLabel(b) }); price.value = L.amount > 0 ? String(L.amount) : '';
     return h('div', { class: 'row lib' },
