@@ -5,7 +5,7 @@ on conflict (id) do update set public = false, file_size_limit = 52428800;
 
 drop policy if exists books_read on storage.objects;
 create policy books_read on storage.objects for select to authenticated
-  using (bucket_id = 'books' and public.can_read_book(split_part(name,'.',1)));
+  using (bucket_id = 'books' and public.can_read_book('hsk'||split_part(name,'.',1)));
 drop policy if exists books_admin_ins on storage.objects;
 create policy books_admin_ins on storage.objects for insert to authenticated
   with check (bucket_id = 'books' and public.is_admin());
@@ -16,8 +16,8 @@ drop policy if exists books_admin_del on storage.objects;
 create policy books_admin_del on storage.objects for delete to authenticated
   using (bucket_id = 'books' and public.is_admin());
 
--- Trỏ 5 quyển vào kho riêng (tên file: hsk1.html, hsk2.html, hsk3.html, hsk4a.html, hsk4b.html)
+-- Trỏ 5 quyển vào kho riêng (tên file: 1.html, 2.html, 3.html, 4a.html, 4b.html)
 insert into public.book_urls (id, url) values
- ('hsk1','storage:hsk1.html'),('hsk2','storage:hsk2.html'),('hsk3','storage:hsk3.html'),
- ('hsk4a','storage:hsk4a.html'),('hsk4b','storage:hsk4b.html')
+ ('hsk1','storage:1.html'),('hsk2','storage:2.html'),('hsk3','storage:3.html'),
+ ('hsk4a','storage:4a.html'),('hsk4b','storage:4b.html')
 on conflict (id) do update set url = excluded.url;
