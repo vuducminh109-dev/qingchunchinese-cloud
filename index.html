@@ -359,6 +359,18 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .metrics div{display:flex;align-items:baseline;gap:8px}
 .metrics dd{order:1;font:800 30px/1 var(--f-mark);letter-spacing:-.04em;color:var(--ink)}
 .metrics dt{order:2;color:var(--ink-2);font-size:14.5px}
+.pv{width:min(1040px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.pv[open]{display:flex;flex-direction:column}
+.pv::backdrop{background:rgba(10,30,30,.55)}
+.pv-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.pv-h h2{margin:0;font:800 17px/1.3 var(--f-body)}
+.pv-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px}
+.pv-tabs button{flex:none;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 14px/1 var(--f-body);cursor:pointer}
+.pv-tabs button[aria-selected=true]{background:var(--qing-deep);border-color:var(--qing-deep);color:#fff}
+.pv-s{flex:1;min-height:0;overflow:auto;border-block:1px solid var(--line);background:#fff}
+.pv-s img{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto}
+.pv-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px}
+.pv-n{flex:1 1 240px;color:var(--ink-2);font-size:14px}
 .b-act,.b-lock{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .b-lock{flex-direction:column;align-items:flex-start}
 .st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);font:700 13px/1.4 var(--f-body);color:var(--ink-2)}
@@ -4084,7 +4096,8 @@ const SBM = !!window.QCC_SB;
 const ACC = { bank: null, ready: false, on: false, db: null, user: null, id: null, name: '', admin: false, lib: {}, grant: null, req: null, pay: '', open: null, draft: '' };
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const fmtDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; };
-const safeUrl = u => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : null;
+const safeUrl = u => (typeof u === 'string' && (/^https:\/\//.test(u) || /^storage:[\w.-]+$/.test(u))) ? u : null;
+const isStored = u => typeof u === 'string' && u.indexOf('storage:') === 0;
 const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
 const fmtVnd = n => Number(n).toLocaleString('vi-VN') + 'đ';
 const priceText = L => (L && L.amount > 0) ? fmtVnd(L.amount) : ((L && L.price) || '');
@@ -4333,7 +4346,7 @@ function renderLib() {
         h('label', { class: 'ck' }, free, ' Miễn phí cho mọi người đăng nhập')),
       h('div', { class: 'row-a' }, h('button', { class: 'btn btn-primary btn-sm', type: 'button', onclick: () => {
         const u = url.value.trim();
-        if (u && !safeUrl(u)) return toast('Liên kết phải bắt đầu bằng https://');
+        if (u && !safeUrl(u)) return toast('Liên kết phải bắt đầu bằng https:// hoặc storage:');
         const amt = Math.max(0, Math.round(Number(price.value) || 0)); dbSet('library/' + b.id, { lv: b.lv, url: u, free: free.checked, amount: amt, price: amt ? fmtVnd(amt) : '' }, 'Đã lưu ' + bookLabel(b) + '.');
       } }, 'Lưu')));
   }));
@@ -4364,19 +4377,41 @@ function initAdmin() {
 }
 
 /* ================= DỰNG TRANG ================= */
+/* Sách lưu trong kho riêng tư của Supabase: tải về theo quyền rồi mở trong tab mới */
+const STORED = new Map();
+async function openStored(u, b) {
+  const w = window.open('', '_blank');
+  const say3 = t => { try { if (w && !w.closed) w.document.body.textContent = t; } catch (e) { /* bỏ qua */ } };
+  say3('Đang tải sách, vui lòng chờ…'); toast('Đang tải ' + bookLabel(b) + ', vui lòng chờ một chút.');
+  try {
+    let url = STORED.get(u);
+    if (!url) {
+      const r = await sb.storage.from('books').download(u.slice(8));
+      if (r.error || !r.data) throw new Error('x');
+      url = URL.createObjectURL(new Blob([await r.data.arrayBuffer()], { type: 'text/html' })); STORED.set(u, url);
+    }
+    if (w && !w.closed) w.location.href = url; else location.href = url;
+  } catch (e) {
+    if (w) try { w.close(); } catch (x) { /* bỏ qua */ }
+    toast('Chưa tải được sách. Hãy đăng nhập lại hoặc thử lần nữa.');
+  }
+}
+const linkAttrs = (u, b) => isStored(u)
+  ? { href: '#sach-tuong-tac', onclick: e => { e.preventDefault(); openStored(u, b); } }
+  : { href: u, target: '_blank', rel: 'noopener noreferrer' };
 const extLink = (b, cls, text) => {
   const u = bookUrl(b);
   if (!u) return h('a', { class: cls, href: '#sach-tuong-tac' }, ACC.ready ? 'Mở khoá sách' : 'Xem sách', h('span', { class: 'vh' }, ' ' + bookLabel(b)));
-  return h('a', { class: cls, href: u, target: '_blank', rel: 'noopener noreferrer' }, text, h('span', { class: 'vh' }, ' ' + bookLabel(b) + ', mở trong tab mới'));
+  return h('a', Object.assign({ class: cls }, linkAttrs(u, b)), text, h('span', { class: 'vh' }, ' ' + bookLabel(b) + ', mở trong tab mới'));
 };
 const coverNode = (n, vol) => frag(coverSVG(n, vol));
 const bookLabel = b => 'HSK ' + b.lv + (b.vol ? ' ' + b.vol : '');
-const coverLink = b => { const u = bookUrl(b); return h('a', { class: 'cv', href: u || '#sach-tuong-tac', target: u ? '_blank' : null, rel: u ? 'noopener noreferrer' : null, tabindex: '-1', 'aria-hidden': 'true' }, coverNode(b.lv, b.vol)); };
+const coverLink = b => { const u = bookUrl(b); return h('a', Object.assign({ class: 'cv', tabindex: '-1', 'aria-hidden': 'true' }, u ? linkAttrs(u, b) : { href: '#sach-tuong-tac' }), coverNode(b.lv, b.vol)); };
 
 function renderQuick() {
   $('[data-quick]').replaceChildren(...BOOKS.map(b => {
     const u = bookUrl(b);
-    return h('a', { href: u || '#sach-tuong-tac', target: u ? '_blank' : null, rel: u ? 'noopener noreferrer' : null, style: '--c:' + b.col, 'aria-label': u ? 'Mở sách ' + bookLabel(b) + ' trong tab mới' : bookLabel(b) + ' đang khoá, xem cách mở' }, bookLabel(b), u ? null : frag(ICON_LOCK));
+    return h('a', Object.assign({ style: '--c:' + b.col, 'aria-label': u ? 'Mở sách ' + bookLabel(b) + ' trong tab mới' : bookLabel(b) + ' đang khoá, xem cách mở' }, u ? linkAttrs(u, b) : { href: '#sach-tuong-tac' }), bookLabel(b), u ? null : frag(ICON_LOCK));
   }));
 }
 function renderSteps() {
@@ -4413,9 +4448,12 @@ function renderBooks() {
         h('dl', { class: 'metrics' }, b.stats.map(([n, l]) => h('div', null, h('dt', null, l), h('dd', null, n)))),
         s.open ? h('div', { class: 'b-act' },
           (() => { const a = extLink(b, 'btn btn-book', 'Mở sách'); a.append(frag(ICON_EXT)); return a; })(),
-          h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => copyLink(b) }, 'Sao chép liên kết'))
+          isStored(s.url) ? null : h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => copyLink(b) }, 'Sao chép liên kết'),
+          previewBtn(b))
         : h('div', { class: 'b-lock' },
-          h('button', { class: 'btn btn-book', type: 'button', 'aria-expanded': String(ACC.open === b.id), onclick: () => { ACC.open = ACC.open === b.id ? null : b.id; renderBooks(); } }, frag(ICON_LOCK), 'Mở khoá sách'),
+          h('div', { class: 'b-act', style: 'margin-top:0' },
+            h('button', { class: 'btn btn-book', type: 'button', 'aria-expanded': String(ACC.open === b.id), onclick: () => { ACC.open = ACC.open === b.id ? null : b.id; renderBooks(); } }, frag(ICON_LOCK), 'Mở khoá sách'),
+            previewBtn(b)),
           ACC.open === b.id ? unlockPanel(b, s) : null))); }));
 }
 function renderGameCards() {
@@ -4521,6 +4559,37 @@ function boot() {
   go(true);
 }
 boot();
+
+/* ================= XEM THỬ (chỉ bản trên qingchunchinese.cloud) ================= */
+const PV = { dlg: null, id: null, i: 0 };
+const PV_TABS = ['Mục lục', 'Trang 1', 'Trang 2', 'Trang 3', 'Trang 4'];
+function previewBtn(b) {
+  if (!window.QCC_SB) return null;
+  return h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => openPreview(b) }, 'Xem thử bài 1');
+}
+function pvShow() {
+  const b = BOOKS.find(x => x.id === PV.id), d = PV.dlg;
+  $$('[data-pvt]', d).forEach((t, k) => { t.setAttribute('aria-selected', String(k === PV.i)); t.tabIndex = k === PV.i ? 0 : -1; });
+  const img = $('[data-pvi]', d); img.alt = bookLabel(b) + ' · ' + (PV.i ? 'Bài 1, trang ' + PV.i : 'Mục lục'); img.removeAttribute('src'); img.src = 'xem-thu/' + b.id + '-' + PV.i + '.jpg';
+  $('[data-pvp]', d).disabled = PV.i === 0; $('[data-pvn]', d).disabled = PV.i === 4;
+  $('[data-pvs]', d).scrollTop = 0;
+}
+function openPreview(b) {
+  if (!PV.dlg) {
+    const d = h('dialog', { class: 'pv', 'aria-labelledby': 'pv-t' },
+      h('div', { class: 'pv-h' }, h('h2', { id: 'pv-t' }, 'Xem thử'), h('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'data-pvx': '' }, 'Đóng')),
+      h('div', { class: 'pv-tabs', role: 'tablist' }, PV_TABS.map((t, k) => h('button', { type: 'button', role: 'tab', 'data-pvt': '', onclick: () => { PV.i = k; pvShow(); } }, t))),
+      h('div', { class: 'pv-s', 'data-pvs': '' }, h('img', { 'data-pvi': '', alt: '' })),
+      h('div', { class: 'pv-f' },
+        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'data-pvp': '', onclick: () => { PV.i = Math.max(0, PV.i - 1); pvShow(); } }, 'Trang trước'),
+        h('button', { class: 'btn btn-primary btn-sm', type: 'button', 'data-pvn': '', onclick: () => { PV.i = Math.min(4, PV.i + 1); pvShow(); } }, 'Trang sau'),
+        h('span', { class: 'pv-n' }, 'Bản xem thử gồm mục lục và 4 trang đầu của bài 1. Mở khoá sách để học đầy đủ.')));
+    d.addEventListener('click', e => { if (e.target === d || e.target.hasAttribute('data-pvx')) d.close(); });
+    document.body.append(d); PV.dlg = d;
+  }
+  PV.id = b.id; PV.i = 0; $('#pv-t').textContent = 'Xem thử · ' + bookLabel(b) + ' · ' + b.name;
+  pvShow(); PV.dlg.showModal();
+}
 
 })();
 </script>
