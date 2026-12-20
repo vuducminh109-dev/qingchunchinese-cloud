@@ -4112,6 +4112,7 @@ const docId = d => d.id || (d.ref && d.ref.id) || '';
 
 /* Trạng thái đọc của một cuốn: open, why, url, until */
 function bookState(b) {
+  if (b.id === 'hsk5') return { open: true, url: 'sach/hsk5/index.html', why: 'free' };
   if (!ACC.ready) return { open: false, why: 'loading' };
   if (!ACC.on) return { open: false, why: 'offline' };
   const L = ACC.lib[b.id], url = L && safeUrl(L.url);
