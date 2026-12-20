@@ -4112,7 +4112,7 @@ const docId = d => d.id || (d.ref && d.ref.id) || '';
 
 /* Trạng thái đọc của một cuốn: open, why, url, until */
 function bookState(b) {
-  if (b.id === 'hsk5' || b.id === 'hsk4b') return { open: true, url: 'sach/' + b.id + '/index.html', why: 'free' };
+  if (['hsk1', 'hsk2', 'hsk3', 'hsk4a', 'hsk4b', 'hsk5'].includes(b.id)) return { open: true, url: 'sach/' + b.id + '/index.html', why: 'free' };
   if (!ACC.ready) return { open: false, why: 'loading' };
   if (!ACC.on) return { open: false, why: 'offline' };
   const L = ACC.lib[b.id], url = L && safeUrl(L.url);
