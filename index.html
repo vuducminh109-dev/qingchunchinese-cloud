@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>qingchunchinese</title>
 <meta name="description" content="qingchunchinese: sách tương tác New HSK 1 đến 4 và trò chơi luyện từ vựng chữ Hán.">
-<meta name="claude:search" content="Trang chủ của trung tâm tiếng Trung qingchunchinese: mở năm cuốn sách tương tác New HSK 1, 2, 3, 4 (HSK 4 gồm hai quyển) và chơi bốn trò chơi luyện từ vựng chữ Hán gồm lật thẻ ghép đôi, đố nhanh, xếp câu và mưa chữ Hán. Có thêm chữ Hán mỗi ngày và bốn thanh điệu để nghe thử.">
+<meta name="claude:search" content="Trang chủ của trung tâm tiếng Trung qingchunchinese: mở sáu cuốn sách tương tác New HSK 1, 2, 3, 4 (HSK 4 gồm hai quyển) và Giáo trình chuẩn HSK 5 và chơi bốn trò chơi luyện từ vựng chữ Hán gồm lật thẻ ghép đôi, đố nhanh, xếp câu và mưa chữ Hán. Có thêm chữ Hán mỗi ngày và bốn thanh điệu để nghe thử.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;900&family=Unbounded:wght@800;900&display=swap">
@@ -3181,7 +3181,13 @@ const BOOKS = [
     blurb:'Quyển 下 của giáo trình HSK 4 tương tác: bài đọc, từ mới dạng bảng hoặc thẻ lật, ngữ pháp, luyện tập tổng hợp, hoạt động theo nhiệm vụ và tự đánh giá cuối bài.',
     has:['Bài đọc dạng hội thoại và đoạn văn','Từ mới dạng bảng hoặc thẻ lật, che nghĩa để tự kiểm tra','Ngữ pháp trong mục 小语讲堂','Luyện tập tổng hợp và hoạt động theo nhiệm vụ','Chế độ giáo viên hiện toàn bộ đáp án'],
     stats:[['下','quyển thứ hai'],['20','bài, cả hai quyển']],
-    col:'#1a7f9c', deep:'#0b4258' }
+    col:'#1a7f9c', deep:'#0b4258' },
+  { id:'hsk5', lv:5, zh:'HSK标准教程 5', numeral:'五',
+    name:'Giáo trình chuẩn HSK 5, bản tương tác', short:'Giáo trình chuẩn HSK 5 (miễn phí)', lessons:36, unit:'bài, gồm cả hai quyển 上 và 下',
+    blurb:'Giáo trình chuẩn HSK 5 gõ lại thành sách tương tác: bài khóa, từ mới có pinyin và nghĩa tiếng Việt, bài tập điền và chọn đáp án có nút hiện đáp án, làm lại.',
+    has:['36 bài khóa kèm từ mới ngay cạnh','Hiện đáp án và làm lại từng phần','Bài tập điền từ, chọn đáp án, tự chấm','Hình minh họa theo từng bài'],
+    stats:[['36','bài học']],
+    col:'#c2410c', deep:'#7c2d12' }
 ];
 
 /* [chữ Hán, pinyin, nghĩa tiếng Việt] */
@@ -3600,8 +3606,8 @@ function art4(id) {
 }
 function coverSVG(n, vol) {
   const b = BOOKS.find(x => x.lv === n), id = 'cv' + (++cvCount);
-  const G = [['#06323f', '#0d7f8c', '#14a5b3'], ['#e8661a', '#f59a3b', '#b44a0e'], ['#2aa57a', '#167558', '#0b4a38'], ['#072f40', '#0f6a86', '#1a7f9c']][n - 1];
-  const art = [art1, art2, art3, art4][n - 1](id);
+  const G = [['#06323f', '#0d7f8c', '#14a5b3'], ['#e8661a', '#f59a3b', '#b44a0e'], ['#2aa57a', '#167558', '#0b4a38'], ['#072f40', '#0f6a86', '#1a7f9c'], ['#4a1d0a', '#c2410c', '#ea7a2b']][n - 1];
+  const art = [art1, art2, art3, art4, art4][n - 1](id);
   return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bìa sách ${b.name}"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${G[0]}"/><stop offset=".55" stop-color="${G[1]}"/><stop offset="1" stop-color="${G[2]}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="300" height="400" fill="url(#${id}g)"/>${art}<rect width="300" height="180" fill="url(#${id}s)"/><text x="22" y="40" fill="#fff" style="font:900 17px var(--f-han);letter-spacing:.08em">新HSK教程</text><text x="20" y="104" fill="#fff" style="font:900 52px var(--f-mark);letter-spacing:-.05em">HSK ${n}</text><text x="22" y="132" fill="#fff" opacity=".94" style="font:600 15px var(--f-body)">${b.short}</text><text x="278" y="386" text-anchor="end" fill="#fff" opacity=".85" style="font:800 10px var(--f-mark);letter-spacing:-.02em">qingchunchinese</text>${vol ? `<rect x="222" y="20" width="56" height="56" rx="6" fill="#c8402a"/><text x="250" y="61" text-anchor="middle" fill="#fff" style="font:900 36px var(--f-han)">${vol}</text>` : ''}</svg>`;
 }
 
@@ -4550,7 +4556,7 @@ boot();
 
 /* ================= XEM THỬ (chỉ bản trên qingchunchinese.cloud) ================= */
 function previewBtn(b) {
-  if (!window.QCC_SB) return null;
+  if (!window.QCC_SB || b.id === 'hsk5') return null;
   return h('a', { class: 'btn btn-ghost', href: 'xem-thu/' + b.id + '.html', target: '_blank', rel: 'noopener' }, 'Xem thử bài 1', h('span', { class: 'vh' }, ' ' + bookLabel(b) + ', mở trong tab mới'));
 }
 

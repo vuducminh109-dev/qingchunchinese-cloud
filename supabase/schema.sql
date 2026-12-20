@@ -93,14 +93,16 @@ insert into public.library (id, data) values
  ('hsk2',  '{"lv":2,"free":false,"amount":249000,"price":"249.000đ"}'),
  ('hsk3',  '{"lv":3,"free":false,"amount":299000,"price":"299.000đ"}'),
  ('hsk4a', '{"lv":4,"free":false,"amount":249000,"price":"249.000đ"}'),
- ('hsk4b', '{"lv":4,"free":false,"amount":249000,"price":"249.000đ"}')
+ ('hsk4b', '{"lv":4,"free":false,"amount":249000,"price":"249.000đ"}'),
+ ('hsk5',  '{"lv":5,"free":true,"amount":0,"price":""}')
 on conflict (id) do nothing;
 insert into public.book_urls (id, url) values
  ('hsk1',  'https://claude.ai/artifact/3PYiaGGYWU5hBC56RS7e8R'),
  ('hsk2',  'https://claude.ai/artifact/L6xefVhkmbKURzgUuxUNTm'),
  ('hsk3',  'https://claude.ai/artifact/BoFuTXHeZXWFRWpFnqCs6F'),
  ('hsk4a', 'https://claude.ai/artifact/5hyLwQDjCM1QYRyen51ith'),
- ('hsk4b', 'https://claude.ai/artifact/5hyLwQDjCM1QYRyen51ith')
+ ('hsk4b', 'https://claude.ai/artifact/5hyLwQDjCM1QYRyen51ith'),
+ ('hsk5',  'https://claude.ai/artifact/5B3ybxSAUmg5cLxDv36s3M')
 on conflict (id) do nothing;
 insert into public.config (id, data) values
  ('site', '{"payInfo":"Chuyển khoản đúng số tiền và đúng nội dung bên dưới, rồi bấm gửi yêu cầu. Quản trị viên xác nhận xong sẽ mở sách cho tài khoản của bạn.","bank":{"name":"Techcombank","bin":"970407","acc":"","holder":"VU DUC MINH"}}')
