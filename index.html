@@ -4117,7 +4117,7 @@ function bookState(b) {
   const L = ACC.lib[b.id], url = L && safeUrl(L.url);
   if (!url) return { open: ACC.admin ? false : false, why: ACC.admin ? 'nourl' : 'locked' };
   if (ACC.admin) return { open: true, url, why: 'admin' };
-  if (L.free) return { open: true, url, why: 'free' };
+  if (L.free) return { open: true, url: b.id === 'hsk5' ? 'sach/hsk5/index.html' : url, why: 'free' };
   const g = ACC.grant && ACC.grant.books && ACC.grant.books[b.id];
   if (g) {
     if (g.until && g.until < todayStr()) return { open: false, why: 'expired', until: g.until };
