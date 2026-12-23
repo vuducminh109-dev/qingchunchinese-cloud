@@ -34,7 +34,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top{background:var(--gd);color:#fff;position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:10px;height:58px}
 .brand{flex:none;font-weight:700;margin-inline-end:auto;display:flex;gap:10px;align-items:center}
-.brand .lg{width:34px;height:34px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font:700 11px/1 "Noto Serif SC",serif;text-align:center}
+.brand .lg{width:40px;height:40px;object-fit:contain;display:block}
 .brand b{font-family:"Noto Serif SC",serif;font-size:19px}
 .tools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .tl{flex:none;align-self:center;color:#fff;opacity:.85;font-size:13px;font-weight:600;margin-inline-end:2px}.tb{flex:none;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .stats span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:6px 12px;font-size:14px}
 .stats b{font-size:20px;margin-inline-end:4px}
-.ph{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(5,10,30,.4);transform:rotate(2deg);border:6px solid rgba(255,255,255,.9);max-width:280px;justify-self:center;cursor:zoom-in;background:#fff}
+.ph{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(5,10,30,.4);border:6px solid rgba(255,255,255,.9);max-width:280px;justify-self:center;cursor:zoom-in;background:#fff}
 .ph img{display:block;width:100%}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ph{display:none}}
 .lessons{background:var(--gp);border-bottom:1px solid var(--line)}
@@ -117,7 +117,7 @@ body.nopy rt,body.nopy .pyv,body.nopy .vside i{display:none!important}body.nopy 
 .rt2{table-layout:fixed;width:100%}.rt2 th:nth-child(1),.rt2 td:nth-child(1){width:15%;padding:8px 6px;font-size:16px}.rt2 th:nth-child(2),.rt2 td:nth-child(2){width:24%;font-size:16px}.rt2 th:nth-child(3){width:61%}.rt2 textarea{min-height:96px}@media(max-width:600px){.rt2 th:nth-child(1),.rt2 td:nth-child(1){width:20%}.rt2 th:nth-child(2),.rt2 td:nth-child(2){width:30%}.rt2 th:nth-child(3){width:50%}}
 .tv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.vside{position:sticky;top:112px;max-height:calc(100vh - 130px);overflow:auto;background:var(--gp);border-radius:16px;padding:12px 14px}.vside h4{margin:0 0 6px;font-size:15px;color:var(--gd)}.vside ul{list-style:none;margin:0;padding:0}.vside li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.35}.vside li:last-child{border:0}.vside b{font-size:17px}.vside i{display:block;color:var(--mute);font-size:12.5px}.vside .vv{display:block}.vside .say{width:26px;height:26px;min-height:0;font-size:12px;padding:0}body.hidevi .vside .vv.vi:not(.show){filter:blur(5px);cursor:pointer}.vside .vw{display:flex;align-items:center;gap:6px}.vside .vno{font-style:normal;color:var(--mute);font-size:12px;min-width:20px}.vside .star{margin-left:auto;font-size:18px;padding:0 2px;min-height:0}.vside li.know{opacity:.55}.vside i small{font-style:italic}.vside .vn{margin:0 0 6px;font-size:12px;color:var(--mute)}@media(max-width:900px){.tv{grid-template-columns:1fr}.vside{position:static;max-height:240px;order:-1}}
 .fig{margin:8px 0 16px;text-align:center}.fig img{max-width:min(100%,560px);border-radius:16px;box-shadow:0 8px 24px rgba(10,18,50,.18);cursor:zoom-in}
-.fillwrap{position:relative;max-width:760px;margin:10px auto}.fillwrap img{width:100%;display:block;border-radius:16px}.fb{position:absolute;transform:translate(-50%,-50%);width:12.5%;height:9.5%;min-height:26px;text-align:center;border:2px solid var(--g);border-radius:8px;background:rgba(255,255,255,.92);color:#0f1730;font-size:clamp(12px,2.3vw,19px);padding:0}.fb.ok{background:#d9f5df;border-color:var(--ok)}.fb.no{background:#fde0e0;border-color:var(--bad)}.fb.show{background:#fff6d6;border-color:var(--acc)}
+.fillwrap{position:relative;max-width:760px;margin:10px auto}.fillwrap img{width:100%;display:block;border-radius:16px}.fb{position:absolute;transform:translate(-50%,-50%);width:12.5%;height:9.5%;min-height:21px;text-align:center;border:2px solid var(--g);border-radius:8px;background:rgba(255,255,255,.92);color:#0f1730;font-size:clamp(12px,2.3vw,19px);padding:0}.fb.ok{background:#d9f5df;border-color:var(--ok)}.fb.no{background:#fde0e0;border-color:var(--bad)}.fb.show{background:#fff6d6;border-color:var(--acc)}
 .sel{font:inherit;border:1.5px solid var(--g);border-radius:8px;padding:2px 6px;background:var(--bg);color:var(--ink);min-width:70px}.bankw{display:flex;flex-wrap:wrap;gap:8px}.bankw span{background:var(--gp);border-radius:999px;padding:4px 14px;font-weight:600}.applyrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:18px;align-items:start}@media(max-width:700px){.applyrow{grid-template-columns:minmax(0,1fr)}}
 .lead{font-size:17px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.facts div{background:var(--gp);border-radius:18px;padding:14px 16px}.facts b{display:block;font-size:34px;line-height:1.1;color:var(--gd)}.facts small{display:block;color:var(--mute)}.h3{font-size:20px;margin:22px 0 10px;color:var(--gd)}.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.steps li{border:1px solid var(--line);border-radius:16px;padding:12px 14px}.steps .zh{color:var(--g);font-weight:700;margin-inline-end:6px}.steps small{display:block;color:var(--mute)}.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.tc{border:1px solid var(--line);border-radius:18px;padding:14px}.tc b{display:block}.tc>span{color:var(--mute);font-size:14px}.tc ol{margin:8px 0 0;padding-inline-start:0;list-style:none}.tc li{margin:6px 0}.tc a{color:var(--gd);font-weight:600;text-decoration:none}.tc li small{display:block;color:var(--mute)}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -131,7 +131,7 @@ body.nopy rt,body.nopy .pyv,body.nopy .vside i{display:none!important}body.nopy 
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="brand"><div class="lg">青春</div><b class="zh">标准教程 5</b><span>Giáo trình chuẩn HSK 5</span></div>
+  <div class="brand"><img class="lg" src="img/logo-circle.png" alt="青春中文"><b class="zh">标准教程 5</b><span>Giáo trình chuẩn HSK 5</span></div>
   <div class="tools"><span class="tl">Chức năng:</span><button class="tb" id="bPy" aria-pressed="true">Pinyin</button><button class="tb" id="bHide" aria-pressed="false">Che nghĩa từ</button><button class="tb" id="bAns" aria-pressed="false">Hiện đáp án</button><button class="tb" id="bReset">Làm lại</button></div>
 </div></header>
 <section class="hero"><div class="wrap">
@@ -197,8 +197,8 @@ function lessonHTML(l,d){let h='',nav=[];
   const ap=d.apply;h+=sec('s-app','运用','Vận dụng',`<div class="applyrow"><div><p class="task"><span class="zh">背景分析</span></p><p class="zh" style="font-size:18px;line-height:1.9">${ap.bg}</p></div>${ap.photo?`<figure class="fig"><img class="zoom" src="${ap.photo}" alt="${ap.alt||'Ảnh minh hoạ'}"></figure>`:''}</div><p class="task"><span class="zh">话题讨论：${ap.topic}</span></p><div class="pr zh">${ap.qs.map((q,i)=>`<label>${i+1}. ${q}<textarea class="big" rows="6" data-a="${l.id}:ap${i}" placeholder="Viết ý kiến của bạn…">${esc(S.ans[l.id+':ap'+i]||'')}</textarea></label>`).join('')}</div><p class="task"><span class="zh">命题写作</span></p><p class="zh">${ap.write}</p><textarea class="zh" id="wr" rows="7" data-a="${l.id}:wr" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);font-size:18px" placeholder="在这里写作文…">${esc(S.ans[l.id+':wr']||'')}</textarea><p class="note" id="wrInfo"></p>`);nav.push(['s-app','Vận dụng']);
  }
  return [h,nav]}
-async function go(id,push){const l=id==='INTRO'?{id:'INTRO',no:'i',zh:'新HSK标准教程 5',vi:'Giáo trình chuẩn HSK 5 · Tập 1 + Tập 2',g:{name:'Giới thiệu sách'},pages:[],chk:1,nochk:1}:(L.find(x=>x.id==id)||L[0]);cur=l;try{history.replaceState(null,'','#'+l.id)}catch(e){}
- const intro=id==='INTRO';const d=intro?null:await data(l);
+async function go(id,push){const l=id==='INTRO'?{id:'INTRO',no:'i',zh:'新HSK标准教程 5',vi:'Giáo trình chuẩn HSK 5 · Tập 1 + Tập 2',g:{name:'Giới thiệu sách'},pages:[],chk:1,nochk:1}:L.find(x=>x.id==id);if(!l){if(cur)return;return go('INTRO',push)}cur=l;const tk=window.__gt=(window.__gt||0)+1;try{history.replaceState(null,'','#'+l.id)}catch(e){}
+ const intro=id==='INTRO';const d=intro?null:await data(l);if(tk!==window.__gt)return;
  $('hNum').textContent=l.no||'';$('hTag').textContent=l.g.name;$('hZh').textContent=l.zh;$('hVi').textContent=l.vi||'';
  $('hStats').innerHTML=[[l.vocab?l.vocab.length:0,'từ mới'],[d?d.notes.length:0,'cách dùng từ']].filter(x=>x[0]).map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('');
  if(!l.nochk&&l.no){const lb=document.createElement('label');lb.className='ltick';lb.innerHTML='<input type="checkbox"> Đã học xong bài này';const cb=lb.firstChild;cb.checked=!!(S.lt&&S.lt[l.id]);cb.onchange=()=>{S.lt=S.lt||{};S.lt[l.id]=cb.checked;save();progress()};$('hStats').appendChild(lb)}
@@ -218,7 +218,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.matches('img.zoom,#hImg')){lbList=[t.getAttribute('src')];lbi=0;lb.classList.add('on');lbShow()}
  else if(t.closest('#hPh')){lbList=[$('hImg').getAttribute('src')];lbi=0;lb.classList.add('on');lbShow()}
  else if(t.dataset.s!==undefined&&t.classList.contains('say'))speak(t.dataset.s);
- else if(t.dataset.g)go(t.dataset.g);
+ else if(t.dataset.g&&t.closest('.nextnav')&&!t.disabled)go(t.dataset.g);
  else if(t.dataset.t){e.preventDefault();const s=$(t.dataset.t);if(s)s.scrollIntoView({behavior:'smooth'})}
  else if(t.classList.contains('star')){const k=t.dataset.k;S.star[k]=!S.star[k];t.setAttribute('aria-pressed',!!S.star[k]);t.closest('tr,li').classList.toggle('know',!!S.star[k]);save()}
  else if(t.classList.contains('vi')){t.classList.toggle('show')}
